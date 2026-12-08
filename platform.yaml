@@ -1,0 +1,34 @@
+name: squarespace
+display_name: "Squarespace"
+version: 1.0.0
+description: "Platform additions for Squarespace sites"
+
+detection:
+  html_markers: ["static1.squarespace.com", "squarespace-cdn.com", "static.squarespace.com", "squarespace_context", "sqs-block"]
+  confidence_rule: "high when >=2 markers match; confirm with the Squarespace MCP or admin login"
+
+mcp:
+  server: "https://mcp.squarespace.com/mcp"
+  transports: ["http"]
+  auth: "none for Domains tools; Squarespace sign-in for Commerce (currently Claude and ChatGPT only)"
+  read_tools: ["squarespace_query_products", "squarespace_get_product", "squarespace_query_orders", "squarespace_get_order", "squarespace_query_contacts", "squarespace_get_contact", "squarespace_list_store_pages"]
+  write_tools: ["squarespace_create_physical_product", "squarespace_create_service_product", "squarespace_create_gift_card_product", "squarespace_update_product", "squarespace_create_contact", "squarespace_update_contact"]
+
+extra_skills: [seo-technical, local-pages]
+extra_checks:
+  - "Page SEO title/description per template; product SEO fields"
+  - "Hidden vs navigated pages; redirects"
+  - "Commerce collection structure and store pages"
+  - "Code injection: header/footer scripts, duplicate pixels"
+  - "Blog pagination, tags and categories"
+  - "Squarespace Analytics, GA4 and GSC aligned to the same window"
+extra_sections: ["Squarespace platform settings", "Commerce"]
+extra_tasks:
+  - "Fill missing product SEO titles and descriptions"
+  - "Remove duplicate analytics tags"
+  - "Consolidate thin collection pages"
+extra_measurement:
+  - "organic sessions by landing page (GA4 export)"
+  - "orders and AOV (Commerce export, or read-only Orders API)"
+
+notes: "Commerce MCP tools act as you with your own permissions; orders are read-only. Never create or update a product in an audit."
