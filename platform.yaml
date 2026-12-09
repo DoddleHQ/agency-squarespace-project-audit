@@ -1,34 +1,57 @@
 name: squarespace
-display_name: "Squarespace"
+display_name: Squarespace
 version: 1.0.0
 description: "Platform additions for Squarespace sites"
-
 detection:
-  html_markers: ["static1.squarespace.com", "squarespace-cdn.com", "static.squarespace.com", "squarespace_context", "sqs-block"]
+  url_patterns: ["squarespace.com", "/s/", "/blog/*"]
+  response_headers: ["server: squarespace", "x-squarespace"]
+  html_markers: ["squarespace", "static1.squarespace.com", "data-section-id", "squarespace-cdn.com", "static.squarespace.com", "squarespace_context", "sqs-block"]
+  script_markers: ["static1.squarespace.com", "sqs-"]
+  schema_types: ["WebSite", "Organization", "Article"]
   confidence_rule: "high when >=2 markers match; confirm with the Squarespace MCP or admin login"
-
 mcp:
-  server: "https://mcp.squarespace.com/mcp"
+  server: https://mcp.squarespace.com/mcp
   transports: ["http"]
   auth: "none for Domains tools; Squarespace sign-in for Commerce (currently Claude and ChatGPT only)"
   read_tools: ["squarespace_query_products", "squarespace_get_product", "squarespace_query_orders", "squarespace_get_order", "squarespace_query_contacts", "squarespace_get_contact", "squarespace_list_store_pages"]
   write_tools: ["squarespace_create_physical_product", "squarespace_create_service_product", "squarespace_create_gift_card_product", "squarespace_update_product", "squarespace_create_contact", "squarespace_update_contact"]
-
-extra_skills: [seo-technical, local-pages]
+extra_skills:
+  - seo-technical
+  - seo-onpage
+  - geo-schema
+  - local-pages
 extra_checks:
+  - "Per-page SEO settings: title, description, URL slug and social cards"
+  - "Collection/item structure and duplicate templates"
+  - "Third-party code injection footprint and page weight"
+  - "Redirects and canonical handling available in the platform"
+  - "Blog/article author and publish-date signals for E-E-A-T"
   - "Page SEO title/description per template; product SEO fields"
   - "Hidden vs navigated pages; redirects"
   - "Commerce collection structure and store pages"
   - "Code injection: header/footer scripts, duplicate pixels"
   - "Blog pagination, tags and categories"
   - "Squarespace Analytics, GA4 and GSC aligned to the same window"
-extra_sections: ["Squarespace platform settings", "Commerce"]
+extra_sections:
+  - "Hosted-platform SEO settings"
+  - Squarespace platform settings
+  - Commerce
 extra_tasks:
+  - "Fix SEO settings on the highest-impression pages"
+  - "Consolidate duplicate collection/item templates"
+  - "Reduce injected code weight and re-measure mobile lab metrics"
   - "Fill missing product SEO titles and descriptions"
   - "Remove duplicate analytics tags"
   - "Consolidate thin collection pages"
+extra_page_types:
+  - "collection page"
+  - "item page"
+  - "blog article"
+  - "cover / landing page"
 extra_measurement:
+  - "indexed page count vs intended pages"
+  - "mobile lab LCP after code cleanup"
   - "organic sessions by landing page (GA4 export)"
   - "orders and AOV (Commerce export, or read-only Orders API)"
-
-notes: "Commerce MCP tools act as you with your own permissions; orders are read-only. Never create or update a product in an audit."
+upstream_pack: null
+notes: "Report only settings observable in the public HTML or supplied by the client. Commerce MCP tools act as you with your own permissions; orders are read-only. Never create or update a product in an audit."
